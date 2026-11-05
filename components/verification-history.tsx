@@ -3,6 +3,7 @@
 import { useTranslation } from "react-i18next"
 import { History, Trash2, Loader2 } from "lucide-react"
 import { HistoryItem } from "@/hooks/use-local-storage-history"
+import { formatDateCmr } from "@/lib/utils"
 
 interface VerificationHistoryProps {
   history: HistoryItem[]
@@ -21,22 +22,6 @@ export function VerificationHistory({
 }: VerificationHistoryProps) {
   const { t, i18n } = useTranslation()
 
-  // Helper date formatter
-  const formatDate = (dateString: string) => {
-    if (!dateString) return ""
-    try {
-      const date = new Date(dateString)
-      return date.toLocaleDateString(i18n.language === "fr" ? "fr-FR" : "en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      })
-    } catch {
-      return dateString
-    }
-  }
 
   const handleClearAll = () => {
     if (confirm(t("history.clearConfirm"))) {
@@ -137,7 +122,7 @@ export function VerificationHistory({
                   </p>
                 )}
                 <p className="text-[9px] text-muted-foreground">
-                  {t("history.date")}: {formatDate(new Date(item.timestamp).toISOString())}
+                  {t("history.date")}: {formatDateCmr(new Date(item.timestamp).toISOString(), i18n.language)}
                 </p>
               </div>
 

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { motion, AnimatePresence } from "framer-motion"
 import { generateSlug } from "@/lib/services/slug"
+import { formatDateCmr } from "@/lib/utils"
 import {
   ArrowLeft,
   ArrowRight,
@@ -102,23 +103,6 @@ export function VerificationResult({
     apiResponse?.statut || certificateData?.statut
   const hasData = Boolean(certificateData)
 
-  // Date formatter
-  const formatDate = (dateString?: string) => {
-    if (!dateString) return ""
-    try {
-      const date = new Date(dateString)
-      if (isNaN(date.getTime())) return dateString
-      return date.toLocaleDateString(i18n.language === "fr" ? "fr-FR" : "en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      })
-    } catch {
-      return dateString
-    }
-  }
 
   useEffect(() => {
     let isMounted = true
@@ -523,7 +507,7 @@ export function VerificationResult({
                   {t("result.effectiveDate")}
                 </span>
                 <span className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                  {formatDate(certificateData.date_effet)}
+                  {formatDateCmr(certificateData.date_effet, i18n.language)}
                 </span>
               </div>
 
@@ -534,7 +518,7 @@ export function VerificationResult({
                   {t("result.expiryDate")}
                 </span>
                 <span className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                  {formatDate(certificateData.date_expiration)}
+                  {formatDateCmr(certificateData.date_expiration, i18n.language)}
                 </span>
               </div>
             </div>
@@ -869,7 +853,7 @@ export function VerificationResult({
                     {t("result.effectiveDate")}
                   </span>
                   <span className="font-bold text-slate-800 dark:text-slate-100">
-                    {formatDate(certificateData.date_effet)}
+                    {formatDateCmr(certificateData.date_effet, i18n.language)}
                   </span>
                 </div>
 
@@ -879,7 +863,7 @@ export function VerificationResult({
                     {t("result.expiryDate")}
                   </span>
                   <span className="font-bold text-slate-800 dark:text-slate-100">
-                    {formatDate(certificateData.date_expiration)}
+                    {formatDateCmr(certificateData.date_expiration, i18n.language)}
                   </span>
                 </div>
               </div>
@@ -967,8 +951,8 @@ export function VerificationResult({
                           {t("result.childValidity")}
                         </span>
                         <span className="font-bold text-slate-800 dark:text-slate-200">
-                          {formatDate(certificateData.child_certificate.starts_at)} -{" "}
-                          {formatDate(certificateData.child_certificate.ends_at)}
+                          {formatDateCmr(certificateData.child_certificate.starts_at, i18n.language)} - 
+                          {formatDateCmr(certificateData.child_certificate.ends_at, i18n.language)}
                         </span>
                       </div>
                     </div>
