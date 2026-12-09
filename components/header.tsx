@@ -1,7 +1,7 @@
 "use client"
 
 import { useTheme as useNextTheme } from "next-themes"
-import { Languages, Sun, Moon, ShieldAlert, CircleHelp } from "lucide-react"
+import { Languages, Sun, Moon, ShieldAlert, CircleHelp, FileSearch } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { useHydratedTranslation } from "@/hooks/use-hydrated-translation"
@@ -43,6 +43,17 @@ export function Header() {
 
         {/* Action Controls */}
         <div className="flex items-center gap-2">
+          {/* NIU Verification Link */}
+          <Link
+            href="/verifier-niu"
+            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-850 border border-border text-slate-700 dark:text-slate-300 transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+            title={t("nav.verifyNiu")}
+            aria-label={t("nav.verifyNiu")}
+          >
+            <FileSearch className="w-4 h-4 text-primary" />
+            <span className="tracking-wide hidden sm:inline">{t("nav.verifyNiu")}</span>
+          </Link>
+
           {/* Help Link */}
           <Link
             href="/help"

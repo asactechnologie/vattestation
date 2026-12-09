@@ -203,7 +203,8 @@
   },
   "nav": {
     "help": "Aide",
-    "security": "Centre de Sécurité & Anti-Fraude"
+    "security": "Centre de Sécurité & Anti-Fraude",
+    "verifyNiu": "Vérifier un NIU"
   },
   "notFound": {
     "badge": "Erreur 404 · Page introuvable",
@@ -225,5 +226,67 @@
     "asacDesc": "L'Association des Sociétés d'Assurances du Cameroun.",
     "needHelp": "Vous pensez qu'il s'agit d'une erreur ?",
     "contactSupport": "Consultez l'aide"
+  },
+  "niu": {
+    "back": "Retour à l'accueil",
+    "title": "Vérifier un NIU",
+    "subtitle": "Saisissez un Numéro d'Identifiant Unique (NIU) pour vérifier son existence auprès de la DGI.",
+    "disclaimer": "Vérification effectuée en temps réel auprès de la Direction Générale des Impôts via la plateforme AMAC. Aucune donnée saisie n'est conservée.",
+    "form": {
+      "label": "Numéro d'Identifiant Unique (NIU)",
+      "placeholder": "Ex. : P039103202654F",
+      "submit": "Vérifier le NIU",
+      "verifying": "Vérification en cours…"
+    },
+    "criteria": {
+      "length": "14 caractères exactement",
+      "firstLetter": "Commence par une lettre",
+      "digits": "12 chiffres au milieu",
+      "lastLetter": "Se termine par une lettre",
+      "charset": "Lettres et chiffres uniquement"
+    },
+    "type": {
+      "PP": "Personne physique (lettre P)",
+      "PM": "Personne morale (lettre M)",
+      "unusual": "Lettre initiale inhabituelle (P ou M attendu) : vérifiez la saisie"
+    },
+    "result": {
+      "VALIDE": {
+        "title": "NIU valide",
+        "message": "Ce NIU est enregistré auprès de la DGI."
+      },
+      "INTROUVABLE": {
+        "title": "NIU introuvable",
+        "message": "Aucun contribuable n'est associé à ce NIU dans la base de la DGI. Vérifiez la saisie."
+      },
+      "FORMAT_INVALIDE": {
+        "title": "Format invalide",
+        "message": "Le NIU doit comporter 14 caractères : une lettre, 12 chiffres, une lettre."
+      },
+      "SERVICE_INDISPONIBLE": {
+        "title": "Service momentanément indisponible",
+        "message": "La vérification n'a pas pu aboutir. Veuillez réessayer dans quelques instants."
+      },
+      "TROP_DE_REQUETES": {
+        "title": "Trop de vérifications",
+        "message": "Vous avez effectué trop de vérifications. Réessayez dans {{seconds}} secondes."
+      },
+      "fields": {
+        "name": "Nom / Raison sociale (DGI)",
+        "niu": "NIU",
+        "center": "Centre de rattachement"
+      },
+      "checkedAt": "Vérifié le {{date}}"
+    },
+    "tabs": {
+      "verify": "Vérifier",
+      "history": "Historique"
+    },
+    "history": {
+      "title": "Historique des NIU vérifiés",
+      "description": "Historique local de vos dernières vérifications de NIU, conservé sur cet appareil uniquement.",
+      "empty": "Aucune vérification de NIU dans l'historique.",
+      "remove": "Supprimer de l'historique"
+    }
   }
 }

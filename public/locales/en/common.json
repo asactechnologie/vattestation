@@ -203,7 +203,8 @@
   },
   "nav": {
     "help": "Help",
-    "security": "Security & Anti-Fraud Center"
+    "security": "Security & Anti-Fraud Center",
+    "verifyNiu": "Verify a NIU"
   },
   "notFound": {
     "badge": "Error 404 · Page not found",
@@ -225,5 +226,67 @@
     "asacDesc": "The Association of Insurance Companies of Cameroon.",
     "needHelp": "Think this is a mistake?",
     "contactSupport": "Visit the help page"
+  },
+  "niu": {
+    "back": "Back to home",
+    "title": "Verify a NIU",
+    "subtitle": "Enter a Unique Identification Number (NIU) to check that it is registered with the tax authority (DGI).",
+    "disclaimer": "Checked in real time with the Directorate General of Taxation through the AMAC platform. No data you enter is stored.",
+    "form": {
+      "label": "Unique Identification Number (NIU)",
+      "placeholder": "e.g. P039103202654F",
+      "submit": "Verify NIU",
+      "verifying": "Verifying…"
+    },
+    "criteria": {
+      "length": "Exactly 14 characters",
+      "firstLetter": "Starts with a letter",
+      "digits": "12 digits in the middle",
+      "lastLetter": "Ends with a letter",
+      "charset": "Letters and digits only"
+    },
+    "type": {
+      "PP": "Individual (letter P)",
+      "PM": "Legal entity (letter M)",
+      "unusual": "Unusual first letter (P or M expected): check your input"
+    },
+    "result": {
+      "VALIDE": {
+        "title": "Valid NIU",
+        "message": "This NIU is registered with the DGI."
+      },
+      "INTROUVABLE": {
+        "title": "NIU not found",
+        "message": "No taxpayer is associated with this NIU in the DGI database. Check your input."
+      },
+      "FORMAT_INVALIDE": {
+        "title": "Invalid format",
+        "message": "A NIU has 14 characters: one letter, 12 digits, one letter."
+      },
+      "SERVICE_INDISPONIBLE": {
+        "title": "Service temporarily unavailable",
+        "message": "The check could not be completed. Please try again in a moment."
+      },
+      "TROP_DE_REQUETES": {
+        "title": "Too many checks",
+        "message": "You have made too many checks. Try again in {{seconds}} seconds."
+      },
+      "fields": {
+        "name": "Name / Company name (DGI)",
+        "niu": "NIU",
+        "center": "Tax office"
+      },
+      "checkedAt": "Checked on {{date}}"
+    },
+    "tabs": {
+      "verify": "Verify",
+      "history": "History"
+    },
+    "history": {
+      "title": "Verified NIU history",
+      "description": "Local history of your latest NIU checks, stored on this device only.",
+      "empty": "No NIU checks in your history yet.",
+      "remove": "Remove from history"
+    }
   }
 }
