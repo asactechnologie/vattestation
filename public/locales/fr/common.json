@@ -209,7 +209,12 @@
   "nav": {
     "help": "Aide",
     "security": "Centre de Sécurité & Anti-Fraude",
-    "verifyNiu": "Vérifier un NIU"
+    "verifyNiu": "Vérifier un NIU",
+    "verifyAttestation": "Vérifier une attestation",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre"
   },
   "notFound": {
     "badge": "Erreur 404 · Page introuvable",

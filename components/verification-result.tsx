@@ -629,10 +629,10 @@ export function VerificationResult({
             statusCode === "VALIDE"
               ? "glass-card-valid"
               : statusCode === "SUSPENDUE"
-              ? "glass-card-suspended bg-amber-500/5 dark:bg-amber-950/10 border-amber-500/30"
-              : statusCode === "A_VENIR"
-              ? "glass-card-info bg-sky-500/5 dark:bg-sky-950/10 border-sky-500/30"
-              : "glass-card-invalid bg-rose-500/5 dark:bg-rose-950/10 border-rose-500/30"
+                ? "glass-card-suspended border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/10"
+                : statusCode === "A_VENIR"
+                  ? "glass-card-info border-sky-500/30 bg-sky-500/5 dark:bg-sky-950/10"
+                  : "glass-card-invalid border-rose-500/30 bg-rose-500/5 dark:bg-rose-950/10"
           }`}
         >
           {isCovered && (
@@ -653,7 +653,9 @@ export function VerificationResult({
               )}
               <div>
                 <div className="flex items-center gap-2">
-                  <h4 className={`text-base font-extrabold ${getHeaderTextColor(statusCode)}`}>
+                  <h4
+                    className={`text-base font-extrabold ${getHeaderTextColor(statusCode)}`}
+                  >
                     {getHeaderTitle(statusCode)}
                   </h4>
                   {getStatusBadge(statusCode)}
@@ -661,8 +663,13 @@ export function VerificationResult({
                 <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                   {statusInfo?.motif ||
                     apiResponse.message ||
-                    (isCovered ? t("result.validMessage") : t("result.invalidMessage"))}
+                    (isCovered
+                      ? t("result.validMessage")
+                      : t("result.invalidMessage"))}
                 </p>
+              </div>
+              <div className={"ml-auto mr-0 flex"}>
+                <ShareResultButton query={searchQuery} />
               </div>
             </div>
 
@@ -672,11 +679,11 @@ export function VerificationResult({
                 className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-600 shadow-xs transition-all hover:bg-emerald-500/20 dark:text-emerald-400"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{t("result.verifyViaWhatsapp")}</span>
+                <span className="hidden sm:inline">
+                  {t("result.verifyViaWhatsapp")}
+                </span>
                 <span className="sm:hidden">WhatsApp</span>
               </button>
-
-              <ShareResultButton query={searchQuery} />
 
               {certificateData.download_link && (
                 <a
@@ -702,8 +709,8 @@ export function VerificationResult({
                 statusCode === "SUSPENDUE"
                   ? "border-amber-500/20 bg-amber-500/10 text-amber-900 dark:text-amber-200"
                   : statusCode === "A_VENIR"
-                  ? "border-sky-500/20 bg-sky-500/10 text-sky-900 dark:text-sky-200"
-                  : "border-rose-500/20 bg-rose-500/10 text-rose-900 dark:text-rose-200"
+                    ? "border-sky-500/20 bg-sky-500/10 text-sky-900 dark:text-sky-200"
+                    : "border-rose-500/20 bg-rose-500/10 text-rose-900 dark:text-rose-200"
               }`}
             >
               <AlertTriangle
@@ -711,12 +718,12 @@ export function VerificationResult({
                   statusCode === "SUSPENDUE"
                     ? "text-amber-600 dark:text-amber-400"
                     : statusCode === "A_VENIR"
-                    ? "text-sky-600 dark:text-sky-400"
-                    : "text-rose-600 dark:text-rose-400"
+                      ? "text-sky-600 dark:text-sky-400"
+                      : "text-rose-600 dark:text-rose-400"
                 }`}
               />
               <div className="text-xs leading-relaxed">
-                <p className="font-bold text-sm">
+                <p className="text-sm font-bold">
                   {statusCode === "SUSPENDUE" && t("status.suspendueDesc")}
                   {statusCode === "ANNULEE" && t("status.annuleeDesc")}
                   {statusCode === "EXPIREE" && t("status.expireeDesc")}
@@ -759,7 +766,9 @@ export function VerificationResult({
                   </p>
 
                   <div className="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-white/80 p-3 font-mono text-xs dark:bg-slate-900/80">
-                    <span className="text-slate-500 dark:text-slate-400">Message template:</span>
+                    <span className="text-slate-500 dark:text-slate-400">
+                      Message template:
+                    </span>
                     <span className="font-bold text-emerald-700 dark:text-emerald-400">
                       {certificateData?.numero_immatriculation ||
                         certificateData?.numero_attestation ||
@@ -799,7 +808,7 @@ export function VerificationResult({
                     <Shield className="h-3 w-3" />
                     {t("result.attestationNumber")}
                   </span>
-                  <span className="font-bold select-all text-slate-800 dark:text-slate-100">
+                  <span className="font-bold text-slate-800 select-all dark:text-slate-100">
                     {certificateData.numero_attestation}
                   </span>
                 </div>
@@ -830,7 +839,8 @@ export function VerificationResult({
                     {t("result.vehicleBrand")}
                   </span>
                   <span className="font-bold text-slate-800 dark:text-slate-100">
-                    {certificateData.marque_vehicule} {certificateData.modele_vehicule}
+                    {certificateData.marque_vehicule}{" "}
+                    {certificateData.modele_vehicule}
                   </span>
                 </div>
 
@@ -845,7 +855,11 @@ export function VerificationResult({
                     </span>
                     {logoUrl && (
                       <div className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded bg-white p-0.5 shadow-xs dark:bg-slate-700">
-                        <img src={logoUrl} alt="Logo" className="h-full w-full object-contain" />
+                        <img
+                          src={logoUrl}
+                          alt="Logo"
+                          className="h-full w-full object-contain"
+                        />
                       </div>
                     )}
                   </div>
@@ -867,7 +881,10 @@ export function VerificationResult({
                     {t("result.expiryDate")}
                   </span>
                   <span className="font-bold text-slate-800 dark:text-slate-100">
-                    {formatDateCmr(certificateData.date_expiration, i18n.language)}
+                    {formatDateCmr(
+                      certificateData.date_expiration,
+                      i18n.language
+                    )}
                   </span>
                 </div>
               </div>
@@ -880,7 +897,9 @@ export function VerificationResult({
                       <Eye className="h-3 w-3" /> Preview
                     </span>
                     <div
-                      onClick={() => setSelectedImage(certificateData.download_link)}
+                      onClick={() =>
+                        setSelectedImage(certificateData.download_link)
+                      }
                       className="group relative flex aspect-3/4 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-border bg-slate-100 transition-all hover:ring-2 hover:ring-primary/40 dark:bg-slate-800"
                     >
                       <img
@@ -947,7 +966,9 @@ export function VerificationResult({
                         <span className="text-[10px] font-semibold text-pink-700/60 dark:text-pink-400/60">
                           {t("result.childState")}
                         </span>
-                        {renderChildStateBadge(certificateData.child_certificate)}
+                        {renderChildStateBadge(
+                          certificateData.child_certificate
+                        )}
                       </div>
 
                       <div className="col-span-2 flex flex-col">
@@ -955,14 +976,25 @@ export function VerificationResult({
                           {t("result.childValidity")}
                         </span>
                         <span className="font-bold text-slate-800 dark:text-slate-200">
-                          {formatDateCmr(certificateData.child_certificate.starts_at, i18n.language)} - 
-                          {formatDateCmr(certificateData.child_certificate.ends_at, i18n.language)}
+                          {formatDateCmr(
+                            certificateData.child_certificate.starts_at,
+                            i18n.language
+                          )}{" "}
+                          -
+                          {formatDateCmr(
+                            certificateData.child_certificate.ends_at,
+                            i18n.language
+                          )}
                         </span>
                       </div>
                     </div>
 
-                    {isImageUrl(certificateData.child_certificate.download_link) &&
-                      !imageError[certificateData.child_certificate.download_link || ""] && (
+                    {isImageUrl(
+                      certificateData.child_certificate.download_link
+                    ) &&
+                      !imageError[
+                        certificateData.child_certificate.download_link || ""
+                      ] && (
                         <div className="flex shrink-0 flex-col space-y-1.5 sm:w-32">
                           <span className="flex items-center gap-1 text-[10px] font-semibold text-pink-700/60 dark:text-pink-400/60">
                             <Eye className="h-3 w-3" /> Preview
@@ -970,19 +1002,27 @@ export function VerificationResult({
                           <div
                             onClick={() =>
                               setSelectedImage(
-                                certificateData.child_certificate?.download_link || null
+                                certificateData.child_certificate
+                                  ?.download_link || null
                               )
                             }
                             className="group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-pink-500/20 bg-pink-500/5 transition-all hover:ring-2 hover:ring-pink-500/40"
                           >
                             <img
-                              src={certificateData.child_certificate.download_link || ""}
+                              src={
+                                certificateData.child_certificate
+                                  .download_link || ""
+                              }
                               alt="Secondary Card Preview"
                               onError={() => {
-                                if (certificateData.child_certificate?.download_link) {
+                                if (
+                                  certificateData.child_certificate
+                                    ?.download_link
+                                ) {
                                   setImageError((prev) => ({
                                     ...prev,
-                                    [certificateData.child_certificate!.download_link!]: true,
+                                    [certificateData.child_certificate!
+                                      .download_link!]: true,
                                   }))
                                 }
                               }}
@@ -1028,7 +1068,9 @@ export function VerificationResult({
                   {getStatusBadge("INTROUVABLE")}
                 </div>
                 <p className="mt-1 text-xs font-semibold text-rose-700/80 dark:text-rose-400/80">
-                  {apiError || apiResponse?.message || t("result.invalidMessage")}
+                  {apiError ||
+                    apiResponse?.message ||
+                    t("result.invalidMessage")}
                 </p>
               </div>
             </div>
@@ -1036,7 +1078,11 @@ export function VerificationResult({
             <div className="flex items-start gap-2 rounded-xl border border-rose-500/10 bg-rose-500/5 p-3">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
               <div className="text-[10px] leading-relaxed font-semibold text-rose-600/90 dark:text-rose-400/90">
-                {t("status.introuvableDesc")} {t("result.introuvableHelp", "Veuillez vérifier l'immatriculation saisie ou vous assurer que le QR code scanné correspond à une attestation enregistrée auprès de l'ASAC.")}
+                {t("status.introuvableDesc")}{" "}
+                {t(
+                  "result.introuvableHelp",
+                  "Veuillez vérifier l'immatriculation saisie ou vous assurer que le QR code scanné correspond à une attestation enregistrée auprès de l'ASAC."
+                )}
               </div>
             </div>
           </div>
@@ -1044,12 +1090,12 @@ export function VerificationResult({
           {/* TRANSITION PAPER -> DIGITAL CTA CARD */}
           <div className="relative overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-teal-500/10 p-5 shadow-xl transition-all duration-300 md:p-6 dark:border-emerald-500/20 dark:from-emerald-950/30 dark:via-background dark:to-teal-950/20">
             {/* Ambient Background Glows */}
-            <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-emerald-500/15 blur-2xl dark:bg-emerald-400/10" />
+            <div className="pointer-events-none absolute -top-8 -right-8 h-32 w-32 rounded-full bg-emerald-500/15 blur-2xl dark:bg-emerald-400/10" />
             <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-teal-500/15 blur-2xl dark:bg-teal-400/10" />
 
             <div className="relative space-y-4">
               {/* Header: Badge & Title */}
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-emerald-500/15 pb-3">
+              <div className="flex flex-col gap-2 border-b border-emerald-500/15 pb-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-700 shadow-xs dark:bg-emerald-500/30 dark:text-emerald-300">
                     <Sparkles className="h-4.5 w-4.5 text-emerald-600 dark:text-emerald-400" />
@@ -1061,14 +1107,14 @@ export function VerificationResult({
                   </div>
                 </div>
 
-                <span className="inline-flex items-center self-start sm:self-auto gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1 self-start rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 sm:self-auto dark:text-emerald-300">
                   <ShieldCheck className="h-3 w-3" />
                   {t("result.transitionBadge")}
                 </span>
               </div>
 
               {/* Explanatory Description */}
-              <p className="text-xs font-medium leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="text-xs leading-relaxed font-medium text-slate-600 dark:text-slate-300">
                 {t("result.transitionDescription")}
               </p>
 
@@ -1078,7 +1124,7 @@ export function VerificationResult({
                   <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                     1
                   </div>
-                  <span className="text-[11px] font-semibold leading-tight text-slate-700 dark:text-slate-300">
+                  <span className="text-[11px] leading-tight font-semibold text-slate-700 dark:text-slate-300">
                     {t("result.transitionStep1")}
                   </span>
                 </div>
@@ -1087,7 +1133,7 @@ export function VerificationResult({
                   <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                     2
                   </div>
-                  <span className="text-[11px] font-semibold leading-tight text-slate-700 dark:text-slate-300">
+                  <span className="text-[11px] leading-tight font-semibold text-slate-700 dark:text-slate-300">
                     {t("result.transitionStep2")}
                   </span>
                 </div>
@@ -1096,7 +1142,7 @@ export function VerificationResult({
                   <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                     3
                   </div>
-                  <span className="text-[11px] font-semibold leading-tight text-slate-700 dark:text-slate-300">
+                  <span className="text-[11px] leading-tight font-semibold text-slate-700 dark:text-slate-300">
                     {t("result.transitionStep3")}
                   </span>
                 </div>
@@ -1110,7 +1156,7 @@ export function VerificationResult({
                   rel="noopener noreferrer"
                   data-umami-event="click-transition-transform"
                   data-umami-event-plate={searchQuery || "unknown"}
-                  className="group relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-700 px-5 py-3 text-center text-xs sm:text-sm font-bold text-white shadow-md shadow-emerald-700/20 transition-all duration-200 hover:from-emerald-500 hover:via-emerald-600 hover:to-teal-600 hover:shadow-lg hover:shadow-emerald-600/30 active:scale-[0.99]"
+                  className="group relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-700 px-5 py-3 text-center text-xs font-bold text-white shadow-md shadow-emerald-700/20 transition-all duration-200 hover:from-emerald-500 hover:via-emerald-600 hover:to-teal-600 hover:shadow-lg hover:shadow-emerald-600/30 active:scale-[0.99] sm:text-sm"
                 >
                   <span>{t("result.transitionAction")}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

@@ -209,7 +209,12 @@
   "nav": {
     "help": "Help",
     "security": "Security & Anti-Fraud Center",
-    "verifyNiu": "Verify a NIU"
+    "verifyNiu": "Verify a NIU",
+    "verifyAttestation": "Verify a certificate",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode"
   },
   "notFound": {
     "badge": "Error 404 · Page not found",
