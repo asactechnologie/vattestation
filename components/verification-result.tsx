@@ -28,6 +28,7 @@ import {
   ShieldCheck,
 } from "lucide-react"
 import { AsacWatermark } from "@/components/AsacWatermark"
+import { ShareResultButton } from "@/components/share-result-button"
 import CmrFlag from "@/components/CmrFlag"
 import {
   AttestationStatusCode,
@@ -523,7 +524,7 @@ export function VerificationResult({
               </div>
             </div>
 
-            {/* Quick Actions (WhatsApp & Download) */}
+            {/* Quick Actions (WhatsApp & Share) */}
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowWhatsappInput(!showWhatsappInput)}
@@ -532,6 +533,7 @@ export function VerificationResult({
                 <MessageCircle className="h-4 w-4 text-emerald-600" />
                 <span>WhatsApp</span>
               </button>
+              <ShareResultButton query={searchQuery} variant="block" />
             </div>
 
             {/* WhatsApp Verification Panel in modal */}
@@ -673,6 +675,8 @@ export function VerificationResult({
                 <span className="hidden sm:inline">{t("result.verifyViaWhatsapp")}</span>
                 <span className="sm:hidden">WhatsApp</span>
               </button>
+
+              <ShareResultButton query={searchQuery} />
 
               {certificateData.download_link && (
                 <a
