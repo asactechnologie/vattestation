@@ -74,6 +74,7 @@
     "invalidMessage": "The insurance certificate is NOT valid or was not found.",
     "statusNotice": "Coverage Status: {{status}}.",
     "networkError": "Network error. Unable to contact the verification API.",
+    "securityCheckFailed": "Security check failed. Please try again.",
     "unknownError": "An unexpected error occurred. Please try again.",
     "details": "Certificate Specifications",
     "attestationNumber": "Certificate Number",

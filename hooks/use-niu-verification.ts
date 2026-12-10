@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react"
+import { guardedFetch } from "@/lib/api-client"
 import { normalizeNiu, type NiuVerificationResult } from "@/lib/niu"
 
 type State =
@@ -15,11 +16,7 @@ export function useNiuVerification(onResult?: (result: NiuVerificationResult) =>
     if (!niu) return
     setState({ phase: "loading", niu })
     try {
-      const res = await fetch("/api/verify-niu", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ niu }),
-      })
+      const res = await guardedFetch("/api/verify-niu", { niu })
       const result = (await res.json()) as NiuVerificationResult
       if (!result?.status) throw new Error("Réponse inattendue")
       setState({ phase: "result", result })

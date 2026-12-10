@@ -74,6 +74,7 @@
     "invalidMessage": "L'attestation d'assurance n'est pas valide ou est introuvable.",
     "statusNotice": "Statut de couverture : {{status}}.",
     "networkError": "Erreur réseau. Impossible de contacter l'API de vérification.",
+    "securityCheckFailed": "Vérification de sécurité échouée. Veuillez réessayer.",
     "unknownError": "Une erreur inattendue est survenue. Veuillez réessayer.",
     "details": "Détails de l'Attestation",
     "attestationNumber": "Numéro d'Attestation",

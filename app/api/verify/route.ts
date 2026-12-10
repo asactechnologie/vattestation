@@ -1,7 +1,36 @@
 import { NextResponse } from "next/server"
 import { VerificationContext } from "@/lib/strategies/verification-context"
+import { guardApiRequest } from "@/lib/server/api-guard"
+import { clientIp, createRateLimiter } from "@/lib/server/rate-limit"
+
+const limiter = createRateLimiter([
+  { limit: 30, windowMs: 60_000 },
+  { limit: 300, windowMs: 60 * 60_000 },
+])
 
 export async function POST(request: Request) {
+  const denied = guardApiRequest(request)
+  if (denied) return denied
+
+  const { allowed, retryAfter } = limiter.check(clientIp(request.headers))
+  if (!allowed) {
+    return NextResponse.json(
+      {
+        status: false,
+        success: false,
+        est_couvert: false,
+        statut: {
+          code: "INTROUVABLE",
+          libelle: "Trop de requêtes",
+          motif: `Trop de vérifications. Réessayez dans ${retryAfter} s.`,
+        },
+        message: `Trop de vérifications. Réessayez dans ${retryAfter} s.`,
+        data: [],
+      },
+      { status: 429, headers: { "Retry-After": String(retryAfter), "Cache-Control": "no-store" } }
+    )
+  }
+
   try {
     const body = await request.json()
     const { info } = body
@@ -29,8 +58,6 @@ export async function POST(request: Request) {
 
     const context = new VerificationContext()
     const result = await context.verify(sanitizedInfo)
-
-    console.log("[Result] Data:::", result);
 
     return NextResponse.json(result)
   } catch (error: any) {

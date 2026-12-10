@@ -1,5 +1,6 @@
 import { isNiuFormatValid, maskNiu, normalizeNiu, type NiuVerificationResult } from "@/lib/niu"
 import { AmacGatewayError, lookupNiu } from "@/lib/server/amac-gateway"
+import { guardApiRequest } from "@/lib/server/api-guard"
 import { clientIp, createRateLimiter } from "@/lib/server/rate-limit"
 
 // Chaque appel interroge la DGI via AMAC : 10 requêtes/min et 50/h par IP.
@@ -17,6 +18,9 @@ function reply(result: Omit<NiuVerificationResult, "checkedAt">, status: number,
 }
 
 export async function POST(request: Request) {
+  const denied = guardApiRequest(request)
+  if (denied) return denied
+
   const { allowed, retryAfter } = limiter.check(clientIp(request.headers))
   if (!allowed) {
     return reply(

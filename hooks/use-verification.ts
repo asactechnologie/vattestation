@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { AttestationStatusCode, VerificationResponse } from "@/lib/strategies/types"
+import { guardedFetch, SecurityCheckError } from "@/lib/api-client"
 
 interface UseVerificationOptions {
   addToHistory: (
@@ -42,13 +43,7 @@ export function useVerification({ addToHistory }: UseVerificationOptions) {
     setSearchQuery(sanitized)
 
     try {
-      const res = await fetch("/api/verify", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ info: sanitized }),
-      })
+      const res = await guardedFetch("/api/verify", { info: sanitized })
 
       const result: VerificationResponse = await res.json()
       setApiResponse(result)
@@ -66,6 +61,11 @@ export function useVerification({ addToHistory }: UseVerificationOptions) {
       addToHistory(sanitized, isCovered, message, result.data, fromScan, statusCode)
     } catch (err: unknown) {
       console.error(err)
+      if (err instanceof SecurityCheckError) {
+        // Échec du challenge anti-robot : pas d'entrée d'historique, l'utilisateur peut réessayer.
+        setApiError(t("result.securityCheckFailed"))
+        return
+      }
       setApiError(t("result.networkError"))
       addToHistory(sanitized, false, t("result.networkError"), undefined, fromScan, "INTROUVABLE")
     } finally {
