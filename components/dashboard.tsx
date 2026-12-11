@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next"
 import "@/lib/i18n" // Initialize i18n
 import { useLocalStorageHistory } from "@/hooks/use-local-storage-history"
 import { useVerification } from "@/hooks/use-verification"
+import { prewarmSession } from "@/lib/api-client"
 import dynamic from "next/dynamic"
 import { ManualSearch } from "@/components/manual-search"
 import { VerificationHistory } from "@/components/verification-history"
@@ -59,6 +60,9 @@ export function Dashboard() {
 
   // Handle URL query parameters on mount (q & redirectUrl)
   useEffect(() => {
+    // Solve the anti-bot challenge in the background while the user types
+    prewarmSession()
+
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search)
       const qParam = params.get("q")

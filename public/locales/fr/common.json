@@ -75,6 +75,7 @@
     "statusNotice": "Statut de couverture : {{status}}.",
     "networkError": "Erreur réseau. Impossible de contacter l'API de vérification.",
     "securityCheckFailed": "Vérification de sécurité échouée. Veuillez réessayer.",
+    "securityCheckPrompt": "Vérification de sécurité : cochez la case ci-dessous pour continuer.",
     "share": "Partager",
     "linkCopied": "Lien copié",
     "shareTitle": "Vérification d'attestation d'assurance",

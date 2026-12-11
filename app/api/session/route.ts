@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server"
-import { isSameOrigin, SESSION_COOKIE, SESSION_TTL_SECONDS, signSession } from "@/lib/server/api-guard"
+import {
+  isSameOrigin,
+  SESSION_COOKIE,
+  SESSION_EXP_COOKIE,
+  SESSION_TTL_SECONDS,
+  signSession,
+} from "@/lib/server/api-guard"
 import { clientIp, createRateLimiter } from "@/lib/server/rate-limit"
 import { verifyTurnstile } from "@/lib/server/turnstile"
 
@@ -44,11 +50,21 @@ export async function POST(request: Request) {
   }
 
   const res = new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } })
+  const secure = process.env.NODE_ENV === "production"
   res.cookies.set(SESSION_COOKIE, value, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure,
     sameSite: "strict",
     path: "/api",
+    maxAge: SESSION_TTL_SECONDS,
+  })
+  // Expiration lisible par le client : lui évite un aller-retour 401 et permet
+  // de pré-chauffer la session. Aucune valeur secrète (la signature reste HttpOnly).
+  res.cookies.set(SESSION_EXP_COOKIE, value.split(".")[0], {
+    httpOnly: false,
+    secure,
+    sameSite: "strict",
+    path: "/",
     maxAge: SESSION_TTL_SECONDS,
   })
   return res

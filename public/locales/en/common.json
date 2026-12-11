@@ -75,6 +75,7 @@
     "statusNotice": "Coverage Status: {{status}}.",
     "networkError": "Network error. Unable to contact the verification API.",
     "securityCheckFailed": "Security check failed. Please try again.",
+    "securityCheckPrompt": "Security check: tick the box below to continue.",
     "share": "Share",
     "linkCopied": "Link copied",
     "shareTitle": "Insurance certificate check",

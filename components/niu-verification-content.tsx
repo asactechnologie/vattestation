@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowLeft, FileSearch, History, Search } from "lucide-react"
@@ -13,6 +13,7 @@ import { NiuVerificationResult } from "@/components/niu-verification-result"
 import { useHydratedTranslation } from "@/hooks/use-hydrated-translation"
 import { useNiuHistory } from "@/hooks/use-niu-history"
 import { useNiuVerification } from "@/hooks/use-niu-verification"
+import { prewarmSession } from "@/lib/api-client"
 
 type Tab = "verify" | "history"
 
@@ -29,6 +30,9 @@ export function NiuVerificationContent() {
   const { state, verify, reset } = useNiuVerification(addToHistory)
   const [activeTab, setActiveTab] = useState<Tab>("verify")
   const [niuInput, setNiuInput] = useState("")
+
+  // Résout le challenge anti-robot en arrière-plan pendant la saisie
+  useEffect(() => prewarmSession(), [])
 
   const handleReverify = (niu: string) => {
     setNiuInput(niu)

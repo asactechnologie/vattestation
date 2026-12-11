@@ -1,4 +1,4 @@
-const CACHE_NAME = "asac-verifier-cache-v3"
+const CACHE_NAME = "asac-verifier-cache-v4"
 const ASSETS_TO_CACHE = [
   "/",
   "/asac_icon_192.png",
@@ -40,6 +40,9 @@ self.addEventListener("fetch", (event) => {
   // Avoid caching API requests or non-http protocols (e.g. chrome-extension)
   const url = new URL(event.request.url)
   if (url.pathname.startsWith("/api") || !url.protocol.startsWith("http")) return
+
+  // Leave third-party requests (Cloudflare Turnstile, analytics…) to the browser
+  if (url.origin !== self.location.origin) return
 
   event.respondWith(
     fetch(event.request)

@@ -13,7 +13,8 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto"
 
 export const SESSION_COOKIE = "va_session"
-export const SESSION_TTL_SECONDS = 30 * 60
+export const SESSION_EXP_COOKIE = "va_session_exp"
+export const SESSION_TTL_SECONDS = 2 * 60 * 60
 export const CLIENT_HEADER = "x-va-client"
 export const CLIENT_HEADER_VALUE = "web"
 
