@@ -20,6 +20,21 @@ function parseDate(dateStr?: string | null): Date | null {
   return isNaN(date.getTime()) ? null : date
 }
 
+const CMR_DATE_FORMATTER = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Africa/Lagos",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+})
+
+function getCmrDateKey(date: Date): string {
+  const parts = CMR_DATE_FORMATTER.formatToParts(date)
+  const year = parts.find((p) => p.type === "year")?.value
+  const month = parts.find((p) => p.type === "month")?.value
+  const day = parts.find((p) => p.type === "day")?.value
+  return `${year}-${month}-${day}`
+}
+
 function isStateCancelled(state: unknown): boolean {
   if (!state) return false
   if (typeof state === "object" && state !== null) {
@@ -42,7 +57,18 @@ function isStateSuspended(state: unknown): boolean {
   return str.includes("suspend")
 }
 
-function resolveCertificateStatus(
+function isStateExpired(state: unknown): boolean {
+  if (!state) return false
+  if (typeof state === "object" && state !== null) {
+    const s = state as { name?: string; label?: string; code?: string }
+    const str = `${s.name || ""} ${s.label || ""} ${s.code || ""}`.toLowerCase()
+    return str.includes("expir")
+  }
+  const str = String(state).toLowerCase()
+  return str.includes("expir")
+}
+
+export function resolveCertificateStatus(
   itemState: unknown,
   childState: unknown,
   startsAtStr?: string,
@@ -67,16 +93,23 @@ function resolveCertificateStatus(
     }
   }
 
-  // 3. Check Temporal Validity
+  // 3. Check Explicit Expiration from upstream source (eattestation)
+  if (isStateExpired(itemState) || isStateExpired(childState)) {
+    return {
+      code: "EXPIREE",
+      libelle: "Attestation expirée",
+      motif: "Date d'échéance dépassée",
+    }
+  }
+
+  // 4. Check Temporal Validity (vattestation fallback)
+  // In insurance, a policy expiring on day D remains covered through the entire day D (Africa/Lagos, UTC+1)
+  // and ceases to be covered starting day D+1 at 00:00.
   const startDate = parseDate(startsAtStr)
   const endDate = parseDate(endsAtStr)
 
   if (endDate) {
-    const endOfDay = new Date(endDate)
-    if (endOfDay.getUTCHours() === 0 && endOfDay.getUTCMinutes() === 0 && endOfDay.getUTCSeconds() === 0) {
-      endOfDay.setUTCHours(23, 59, 59, 999)
-    }
-    if (now.getTime() > endOfDay.getTime()) {
+    if (getCmrDateKey(now) > getCmrDateKey(endDate)) {
       return {
         code: "EXPIREE",
         libelle: "Attestation expirée",
